@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f0914" />
+    <title>Для тебя ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <audio
+      id="backgroundMusic"
+      src="./Massari - Real Love _ Deep House Remix - ECHOVIBE.m4a"
+      autoplay
+      loop
+      preload="auto"
+    ></audio>
+
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      type="button"
+      aria-label="Включить или выключить музыку"
+    >
+      <span class="music-icon" id="musicIcon">♫</span>
+      <span id="musicText">Музыка</span>
+    </button>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <span class="badge">одно маленькое приглашение ✦</span>
+          <p class="hero-pretitle">для одной очень красивой девушки</p>
+          <h1>Я мог просто<br /><em>написать тебе.</em></h1>
+          <p class="hero-text">
+            Но мне захотелось сделать это немного по-другому. Потому что
+            некоторые вечера хочется начать красиво.
+          </p>
+          <a class="next-button" href="#begin"
+            >Узнать, что я придумал <span>↓</span></a
+          >
+        </div>
+      </section>
+
+      <section id="begin" class="section">
+        <div class="container split">
+          <div class="section-number">01</div>
+          <div class="section-copy reveal">
+            <span class="overline">немного обо всём этом</span>
+            <h2>Иногда всё начинается с простого предложения.</h2>
+            <p>
+              Без сложных планов и громких слов. Просто хочется увидеть
+              человека, поговорить, посмеяться и провести хороший вечер вместе.
+            </p>
+            <p>
+              И мне почему-то показалось, что музыка — отличный повод для такого
+              вечера.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quote-section">
+        <div class="container quote-list">
+          <article class="quote-card reveal">
+            <p>
+              «Иногда самые важные истории начинаются с самого обычного: “Пойдём
+              куда-нибудь вместе?”»
+            </p>
+            <span>мысль № 1</span>
+          </article>
+          <article class="quote-card reveal">
+            <p>
+              «Хороший вечер — это не только место и музыка. Это человек, с
+              которым хочется его запомнить.»
+            </p>
+            <span>мысль № 2</span>
+          </article>
+          <article class="quote-card reveal">
+            <p>
+              «Есть моменты, которым совсем не обязательно быть идеальными,
+              чтобы однажды стать любимыми воспоминаниями.»
+            </p>
+            <span>мысль № 3</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container ticket-section">
+          <span class="badge">план на один красивый вечер</span>
+          <h2 class="ticket-title">Концерт. Ты. Я.</h2>
+
+          <div class="ticket reveal">
+            <div class="ticket-main">
+              <span class="overline">Special invitation</span>
+              <h3>Нұржан<br />Керменбаев</h3>
+              <p class="ticket-description">
+                Живая музыка, немного волнения и один вечер, который я хотел бы
+                провести именно с тобой.
+              </p>
+
+              <div class="ticket-info">
+                <div><span>Дата</span><strong>06.09</strong></div>
+                <div><span>Время</span><strong>19:00</strong></div>
+                <div><span>Место</span><strong>Скажу чуть позже ✦</strong></div>
+              </div>
+            </div>
+
+            <div class="ticket-side">
+              <div>
+                <span class="overline">Приглашение</span>
+                <p>Для одной девушки, которую мне хочется увидеть.</p>
+              </div>
+              <div class="heart">♡</div>
+              <span class="seat">два места рядом</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-section">
+        <div class="container final-content reveal">
+          <span class="badge">и теперь главный вопрос</span>
+          <h2>Пойдёшь со мной?</h2>
+          <p>
+            Я не знаю заранее, каким получится этот вечер. Но мне очень хочется,
+            чтобы он начался с твоего «да».
+          </p>
+
+          <div class="actions">
+            <button class="primary-button" id="yesButton" type="button">
+              Да, пойдём ♡
+            </button>
+            <button class="secondary-button" id="personalButton" type="button">
+              Отвечу тебе лично
+            </button>
+          </div>
+
+          <div class="answer" id="answer" aria-live="polite"></div>
+
+          <p class="small-note">
+            P.S. Я немного волнуюсь. Но, кажется, именно поэтому это приглашение
+            для меня особенное.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>Сделано специально для тебя ✦</footer>
+    <script src="script.js"></script>
+  </body>
+</html>

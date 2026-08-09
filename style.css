@@ -1,0 +1,211 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0914;
+  --bg2: #180d1e;
+  --text: #fff9f5;
+  --muted: #c7bac5;
+  --accent: #edc0b0;
+  --accent2: #d59bb2;
+  --line: rgba(255,255,255,.14);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(213,155,178,.16), transparent 28%),
+    radial-gradient(circle at 88% 55%, rgba(237,192,176,.10), transparent 30%),
+    linear-gradient(155deg, #0a0610 0%, var(--bg) 45%, var(--bg2) 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .045;
+  background-image: radial-gradient(circle, white 1px, transparent 1px);
+  background-size: 58px 58px;
+}
+
+.glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: .17;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite alternate;
+}
+.glow-one { width: 280px; height: 280px; background: #d38ba8; left: -90px; top: 24vh; }
+.glow-two { width: 320px; height: 320px; background: #e2a58b; right: -130px; top: 58vh; animation-delay: -3s; }
+@keyframes float { to { transform: translateY(55px) scale(1.08); } }
+
+.container { width: min(1120px, 92%); margin: 0 auto; }
+.section, .hero { min-height: 100vh; display: grid; align-items: center; padding: 90px 0; position: relative; }
+.hero { text-align: center; }
+.hero-content { display: flex; flex-direction: column; align-items: center; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.035);
+  color: #eee3e9;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+}
+
+h1, h2, h3, .quote-card p { font-family: "Cormorant Garamond", serif; font-weight: 500; }
+h1 { margin: 30px 0 24px; font-size: clamp(58px, 9vw, 116px); line-height: .9; letter-spacing: -.04em; }
+h1 em { color: var(--accent); font-weight: 500; }
+.hero-text { width: min(660px,100%); color: var(--muted); font-size: clamp(16px,2vw,20px); line-height: 1.85; }
+
+.next-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 42px;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
+  transition: .3s ease;
+}
+.next-button:hover { transform: translateY(-3px); background: rgba(255,255,255,.06); }
+.next-button span { animation: arrow 1.4s ease-in-out infinite; }
+@keyframes arrow { 50% { transform: translateY(4px); } }
+
+.split { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 60px; }
+.section-number { font-family: "Cormorant Garamond", serif; font-size: clamp(110px,16vw,210px); color: rgba(255,255,255,.045); user-select: none; }
+.overline { display: block; color: #b8aab5; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.section-copy h2 { margin: 14px 0 24px; font-size: clamp(43px,6vw,73px); line-height: 1; }
+.section-copy p { margin-top: 14px; color: var(--muted); font-size: 17px; line-height: 1.9; }
+
+.quote-list { display: grid; gap: 18px; max-width: 950px; }
+.quote-card {
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.28);
+}
+.quote-card p { font-size: clamp(31px,4vw,50px); line-height: 1.18; }
+.quote-card span { display: block; margin-top: 14px; color: #a99da8; font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+
+.ticket-section { text-align: center; }
+.ticket-title { margin: 18px 0 36px; font-size: clamp(52px,7vw,88px); }
+.ticket {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgba(255,255,255,.065);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+}
+.ticket-main { padding: 42px; }
+.ticket-main h3 { margin: 14px 0 22px; font-size: clamp(48px,6vw,76px); line-height: .94; }
+.ticket-description { max-width: 620px; color: var(--muted); line-height: 1.75; }
+.ticket-info { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 32px; }
+.ticket-info div { padding-top: 14px; border-top: 1px solid var(--line); }
+.ticket-info span { display: block; color: #a99da8; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.ticket-info strong { display: block; margin-top: 6px; font-size: 14px; }
+.ticket-side { padding: 34px 26px; border-left: 1px dashed rgba(255,255,255,.28); display: flex; flex-direction: column; justify-content: space-between; }
+.ticket-side p { margin-top: 9px; color: var(--muted); line-height: 1.6; }
+.heart { text-align: center; font-size: 70px; animation: pulse 1.8s ease-in-out infinite; }
+.seat { text-align: center; color: #aaa0a9; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+
+.final-section { text-align: center; }
+.final-content { max-width: 820px; }
+.final-content h2 { margin: 20px 0 24px; font-size: clamp(55px,8vw,96px); line-height: .95; }
+.final-content > p { color: var(--muted); font-size: 18px; line-height: 1.8; }
+.actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+button { cursor: pointer; border: none; border-radius: 999px; padding: 16px 24px; font-family: inherit; font-weight: 600; transition: .25s ease; }
+.primary-button { background: linear-gradient(135deg, #f0c0ae, #d99ab2); color: #25131c; box-shadow: 0 12px 35px rgba(217,154,178,.22); }
+.primary-button:hover { transform: translateY(-3px) scale(1.02); }
+.secondary-button { color: #eee5ea; background: rgba(255,255,255,.055); border: 1px solid var(--line); }
+.secondary-button:hover { background: rgba(255,255,255,.1); }
+.answer { min-height: 46px; margin-top: 28px; font-family: "Cormorant Garamond", serif; font-size: 31px; color: #f6d8e0; opacity: 0; transform: translateY(8px); transition: .35s ease; }
+.answer.show { opacity: 1; transform: translateY(0); }
+.small-note { margin-top: 44px !important; font-size: 13px !important; color: #847985 !important; }
+
+footer { padding: 0 20px 36px; text-align: center; color: #817583; font-size: 13px; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.petal { position: fixed; z-index: 99; top: -30px; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; gap: 12px; }
+  .section-number { font-size: 110px; }
+  .ticket { grid-template-columns: 1fr; }
+  .ticket-main { padding: 30px 24px; }
+  .ticket-side { min-height: 190px; border-left: 0; border-top: 1px dashed rgba(255,255,255,.28); }
+  .ticket-info { grid-template-columns: 1fr; }
+  .quote-card { padding: 26px 22px; }
+}
+
+.hero-pretitle {
+  margin-top: 24px;
+  color: #d9ccd6;
+  font-size: 12px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.music-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  color: #fff8fb;
+  background: rgba(25, 13, 31, .72);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 34px rgba(0,0,0,.25);
+}
+
+.music-toggle:hover {
+  background: rgba(255,255,255,.10);
+}
+
+.music-toggle.waiting {
+  animation: musicGlow 1.8s ease-in-out infinite;
+}
+
+.music-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f0c0ae, #d99ab2);
+  color: #25131c;
+  font-size: 14px;
+}
+
+@keyframes musicGlow {
+  50% { box-shadow: 0 0 0 7px rgba(217,154,178,.10), 0 12px 34px rgba(0,0,0,.25); }
+}
